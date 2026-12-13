@@ -1,0 +1,542 @@
+/* 메인 페이지(index.html)에만 있는 섹션 스타일 */
+
+.home-cont { margin-top: clamp(60px, 5vw, 90px); }   /* 섹션 사이 간격 */
+
+/* =========================================================
+   1. 배너 + 카드 2개
+   ========================================================= */
+.home-top {
+  display: grid;
+  grid-template-columns: 1172fr 553fr;   /* 스크린샷 비율 */
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* --- 배너 --- */
+.banner {
+  position: relative;
+  overflow: hidden;            /* 옆 슬라이드 잘라내기 */
+  border-radius: 24px;
+  aspect-ratio: 1440 / 760;
+}
+
+.banner .slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s ease;
+  cursor: grab;
+  touch-action: pan-y;         /* 세로 스크롤은 브라우저에 맡기고 가로 드래그만 JS가 처리 */
+}
+
+.banner .slides.dragging {
+  transition: none;            /* 끌고 있는 동안엔 손가락/마우스를 바로 따라오게 */
+  cursor: grabbing;
+}
+
+/* 드래그할 때 이미지가 따로 끌려가거나 글자가 선택되지 않게 */
+.banner a,
+.banner img,
+.whopper .info-img img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.banner,
+.whopper .info-img { user-select: none; }
+
+.whopper { cursor: grab; touch-action: pan-y; }
+.whopper .info-txt { user-select: none; }
+
+.banner .slide { flex: 0 0 100%; height: 100%; }
+
+.banner .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 아래쪽을 살짝 어둡게 → 점 버튼이 잘 보이게 */
+.banner::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 35%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.25));
+  pointer-events: none;        /* 클릭은 아래 배너로 통과 */
+}
+
+.banner-ctrl {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 2;                  /* 어두운 그라데이션보다 위 */
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.banner .dots {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.banner .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.6);
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.banner .dot.on {
+  width: 30px;                 /* 현재 슬라이드는 길쭉한 알약 */
+  background-color: #ffffff;
+}
+
+.banner .btn-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.banner .btn-pause img { width: 16px; }
+
+/* --- 오른쪽 카드 --- */
+.top-cards {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 24px;
+  /* 오른쪽 카드 묶음이 배너보다 길어지지 않게:
+     자기 높이는 0으로 계산되게 하고, 실제로는 배너 높이(행 높이)만큼 늘어남 */
+  height: 0;
+  min-height: 100%;
+}
+
+.top-cards .card {
+  min-height: 0;               /* 내용이 많아도 칸 밖으로 늘어나지 않게 */
+  border-radius: 24px;
+  overflow: hidden;
+  padding: clamp(18px, 1.8vw, 34px) clamp(20px, 2vw, 38px);
+}
+
+.top-cards .card strong {
+  display: block;
+  font-family: 'Black Han Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(20px, 1.8vw, 36px);
+  line-height: 1.25;
+  color: #fff;
+}
+
+.card.franchise {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    url(../images/bg_home_franchise.png) no-repeat right -30px center / 55%,
+    linear-gradient(90deg, #f7b500, #fcd168);
+}
+
+.btn-dark {
+  align-self: flex-start;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background-color: var(--brown);
+  color: #fff;
+  font-size: clamp(14px, 1vw, 17px);
+  transition: background-color 0.2s;
+}
+
+.card.store {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 0.8vw, 16px);
+  background-color: var(--brown);
+  text-align: center;
+}
+
+/* 매장 그림: 원본 이미지(224×125) 아래쪽에 검색창 그림이 같이 있어서
+   위쪽 80px(매장 부분)만 보이게 잘라냄 */
+.store-ico {
+  width: clamp(130px, 12vw, 240px);   /* 원본 이미지에서 매장 그림이 가운데 절반 정도만 차지해서 넉넉하게 */
+  aspect-ratio: 224 / 80;
+  overflow: hidden;
+  flex-shrink: 0;              /* 카드 높이가 빠듯해도 그림이 찌그러지지 않게 */
+}
+
+.store-ico img { width: 100%; }
+
+/* 진짜 검색창 */
+.store-search {
+  display: flex;
+  align-items: center;
+  width: min(400px, 90%);
+  height: clamp(44px, 3.2vw, 60px);
+  margin-top: -4px;
+  flex-shrink: 0;            /* 매장 그림 바닥에 딱 붙게 */
+  padding: 0 8px 0 24px;
+  border-radius: 999px;
+  background-color: #fff;
+}
+
+.store-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+  font-size: clamp(13px, 0.9vw, 16px);
+  font-weight: 500;
+  color: var(--brown);
+}
+
+.store-search input::placeholder { color: #b49a90; }
+
+.store-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--brown);
+}
+
+/* =========================================================
+   2. 광고영상
+   ========================================================= */
+.video-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.video { display: block; text-align: center; }
+
+.video .thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16 / 9;
+}
+
+.video .thumb > img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.video .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16%;
+  transform: translate(-50%, -50%);
+}
+
+.video strong {
+  display: block;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.4vw, 26px);
+}
+
+/* =========================================================
+   3. Why 버거킹 / 5. 고객과 함께 성장  (같은 카드 모양)
+   ========================================================= */
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.info-txt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                     /* 남는 높이는 글 영역이 차지 */
+  padding: 20px 20px 24px;
+  min-height: 210px;
+}
+
+.info-txt .tag {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background-color: var(--beige);
+  font-size: 13px;
+}
+
+.info-txt p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.25vw, 22px);
+  line-height: 1.5;
+}
+
+.info-txt .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  margin-top: auto;            /* 아래 오른쪽으로 밀기 */
+  padding-right: 20px;
+  font-size: 16px;
+}
+
+.info-txt .go img { width: 24px; transition: transform 0.2s; }
+.info-txt .go:hover img { transform: translateX(4px); }
+
+.info-img {
+  position: relative;
+  aspect-ratio: 453 / 255;
+  overflow: hidden;
+}
+
+.info-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* --- 와퍼 카드 (작은 슬라이드) --- */
+.info-txt.center {
+  align-items: center;
+  text-align: center;
+}
+
+.w-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.w-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #d9d0c6;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.w-dot.on { width: 24px; background-color: var(--brown); }
+
+.w-txts { position: relative; width: 100%; }
+
+.w-txt {
+  display: none;               /* .on 붙은 문구만 보임 */
+  margin-top: 18px;
+}
+
+.w-txt.on { display: block; }
+
+.w-track {
+  display: flex;               /* 사진 7장을 옆으로 한 줄로 */
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.w-track.dragging { transition: none; }   /* 끄는 동안엔 마우스를 바로 따라옴 */
+
+.whopper .info-img .w-img {
+  flex: 0 0 100%;              /* 한 장이 카드 폭 전체 */
+  height: 100%;
+}
+
+/* --- 5. 고객과 함께 성장 --- */
+.grow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grow-col {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+.info-card.text-only .info-txt { min-height: 0; }
+
+/* =========================================================
+   4. 집에서 만나는 버거킹
+   ========================================================= */
+.delivery-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 8vw, 130px);
+  padding: 34px 40px;
+  border-radius: 20px;
+  background-color: var(--brown);
+  color: #fff;
+}
+
+.delivery-band h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2vw, 36px);
+  margin-bottom: 12px;
+}
+
+.delivery-band p {
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.6;
+}
+
+.d-tel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: 'Lilita One', sans-serif;
+  font-size: clamp(36px, 3.4vw, 58px);
+  color: #ffaa00;
+  white-space: nowrap;
+}
+
+.d-tel img { width: clamp(56px, 5vw, 86px); }
+
+/* =========================================================
+   6. 앱 다운로드
+   ========================================================= */
+.app-down {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(40px, 6vw, 100px);
+  padding: 30px 40px 0;
+  border-radius: 24px;
+  background-color: #e7dbc9;
+  overflow: hidden;
+}
+
+/* 폰 틀 이미지 위에 앱 화면을 겹쳐 놓기 */
+.phone {
+  position: relative;
+  width: clamp(260px, 24vw, 406px);
+  flex-shrink: 0;
+}
+
+.phone .frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.phone .screen {
+  position: absolute;
+  /* 폰 틀 이미지에서 흰 화면 부분의 위치 (406×377 기준으로 잰 값) */
+  left: 32.5%;
+  top: 11.9%;
+  width: 56.4%;
+  height: 88.1%;
+  z-index: 3;                  /* 틀의 흰 화면 위에 앱 화면을 덮음 */
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+}
+
+.phone .screen img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.phone .screen img.on { opacity: 1; }
+
+.app-txt { padding-bottom: 40px; align-self: center; }
+
+.app-txt h2 {
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.app-txt h2 em {
+  font-style: normal;
+  color: var(--red);
+}
+
+.app-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px 0 40px;
+}
+
+.app-tags li {
+  padding: 6px 16px;
+  border-radius: 6px;
+  background-color: var(--brown);
+  color: #fff;
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: clamp(16px, 1.2vw, 22px);
+}
+
+.app-btns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-btns .qr {
+  width: 108px;
+  padding: 4px;
+  background-color: #fff;
+}
+
+.store-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.store-btns img { width: 160px; border-radius: 8px; }
+
+/* =========================================================
+   반응형 (메인 페이지)
+   ========================================================= */
+@media (max-width: 1100px) {
+  .home-top { grid-template-columns: 1fr; }
+  .top-cards { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .top-cards .card { min-height: 240px; }
+
+  .info-list, .grow-grid { grid-template-columns: 1fr 1fr; }
+  .grow-col { grid-column: span 2; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+
+  .delivery-band { flex-direction: column; gap: 20px; text-align: center; }
+}
+
+@media (max-width: 700px) {
+  .banner .dots { gap: 8px; }
+  .banner .dot { width: 6px; height: 6px; }
+  .banner .dot.on { width: 18px; }
+
+  .top-cards,
+  .video-list,
+  .info-list,
+  .grow-grid,
+  .grow-col { grid-template-columns: 1fr; }
+  .grow-col { grid-column: auto; }
+
+  .app-down { flex-direction: column-reverse; align-items: center; padding: 30px 20px 0; }
+  .app-txt { padding-bottom: 0; text-align: center; }
+  .app-tags, .app-btns { justify-content: center; }
+}

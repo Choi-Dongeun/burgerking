@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>버거킹</title>
+  <link rel="icon" href="./images/favicon.png">
+  <!-- 폰트 서버에 미리 연결해 두면 글꼴이 조금 더 빨리 뜸 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <script src="./js/index.js" defer></script>
+</head>
+
+<body>
+  <!-- HEAD -->
+  <header id="head_layout">
+    <div class="inner">
+      <!-- logo -->
+      <h1 class="logo">
+        <a href="./index.html">
+          <img src="./images/bg_logo.svg" alt="버거킹">
+        </a>
+      </h1>
+
+      <!-- main menu -->
+      <nav>
+        <ul class="main-menu">
+          <li><a href="#">MENU</a></li>
+          <li>
+            <a href="#">STORY</a>
+            <ul class="sub-menu-list">
+              <li><a href="#">브랜드</a></li>
+              <li><a href="#">Why 버거킹</a></li>
+              <li><a href="#">ESG 경영</a></li>
+              <li><a href="#">Smart QSR</a></li>
+              <li><a href="#">수상실적</a></li>
+              <li><a href="#">광고영상</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#">NEWS</a>
+            <ul class="sub-menu-list">
+              <li><a href="#">이벤트</a></li>
+              <li><a href="#">공지사항</a></li>
+            </ul>
+          </li>
+          <li><a href="#">STORE</a></li>
+          <li><a href="#">CUSTOMER</a></li>
+          <li>
+            <a href="#">가맹창업·임대문의</a>
+            <ul class="sub-menu-list">
+              <li><a href="#">가맹상담 문의</a></li>
+              <li><a href="#">직영임대 제안</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sub-menu">
+        <!-- QR 버튼: 누르면 바로 아래에 앱 다운로드 팝업이 열림 -->
+        <button type="button" class="qr-btn" aria-expanded="false" aria-controls="appPop">
+          <img src="./images/btn_head_appdown_WEB.svg" alt="앱 다운로드">
+        </button>
+        <div class="app-pop" id="appPop" hidden>
+          <p class="pop-title">앱 다운로드하고<br><em>혜택받기</em></p>
+          <img src="./images/@img_app_QR02.png" alt="앱 다운로드 QR 코드" class="pop-qr">
+          <div class="pop-stores">
+            <a href="#"><img src="./images/btn_appdown_google.png" alt="Google Play에서 다운로드"></a>
+            <a href="#"><img src="./images/btn_appdown_apple.png" alt="App Store에서 다운로드"></a>
+          </div>
+          <button type="button" class="pop-close">닫기</button>
+        </div>
+        <a href="#" class="pill-btn">
+          <img src="./images/ico_tit_link_w.svg" alt="">
+          채용사이트
+        </a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <!-- 1. 배너 + 카드 2개 -->
+    <section class="home-top inner-wrap">
+      <div class="banner">
+        <ul class="slides">
+          <li class="slide"><a href="#"><img src="./images/fee37936-5610-4057-8e7e-67b50dae3eed.png" alt="쯔란로제 크리스퍼" fetchpriority="high"></a></li>
+          <li class="slide"><a href="#"><img src="./images/e60ceee3-0c7e-4c83-8da5-9c1fccaa1083.png" alt="트러플 머쉬룸 와퍼" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/e52b001b-0b09-4660-965e-30e168c9435b.jpg" alt="롱치킨버거" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/fb07b32b-2913-4979-87d3-c3f646713fe4.png" alt="더 크리스퍼" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/d4645275-cea1-4d1f-af0d-7d0b3bd84468.png" alt="킹딜" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/c3b0635d-47e7-4bfa-9fed-6299b26b3492.png" alt="올데이킹" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/b4e89fb7-c045-4bff-a1ac-bfee73d297f3.jpg" alt="올데이스낵" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/dcd795e5-6490-48d4-af4f-91704886b1e3.png" alt="신규 매장 오픈" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/a98673e2-37ba-43a9-94ba-9c2f8f876f77.jpg" alt="블랙트러플 치즈버거" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/a3c51f6c-ee62-4616-87a0-72f462ad4629.png" alt="엘파소 치폴레" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/da8c3cf9-a97d-43d6-adc0-0208dac80d6f.png" alt="몬스터 맥시멈" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/a499e3e7-8e09-469f-a503-b7c84452b7e1.jpg" alt="딜리버리 할인" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/a8f4c04e-03f3-42c5-a4bd-d54718447a2d.jpg" alt="아침 메뉴" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/c2394722-a520-4afb-a240-add6dcf1e75e.png" alt="24시간 영업" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/ef038c35-85b0-440c-a77f-3c5a739b56d9.png" alt="Flame 적립 할인" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/ffc71d85-2af0-4367-9eed-6f379714e51f.png" alt="앱 알림 혜택" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/b8bbe3a6-b415-4e5e-a322-803282a48e51.png" alt="플레임그라운드" loading="lazy"></a></li>
+          <li class="slide"><a href="#"><img src="./images/d04073b8-496f-4f13-86b6-4a565b421ca8.png" alt="플레임랩" loading="lazy"></a></li>
+        </ul>
+        <div class="banner-ctrl">
+          <div class="dots">
+          <button type="button" class="dot on" aria-label="1번 배너"></button>
+          <button type="button" class="dot" aria-label="2번 배너"></button>
+          <button type="button" class="dot" aria-label="3번 배너"></button>
+          <button type="button" class="dot" aria-label="4번 배너"></button>
+          <button type="button" class="dot" aria-label="5번 배너"></button>
+          <button type="button" class="dot" aria-label="6번 배너"></button>
+          <button type="button" class="dot" aria-label="7번 배너"></button>
+          <button type="button" class="dot" aria-label="8번 배너"></button>
+          <button type="button" class="dot" aria-label="9번 배너"></button>
+          <button type="button" class="dot" aria-label="10번 배너"></button>
+          <button type="button" class="dot" aria-label="11번 배너"></button>
+          <button type="button" class="dot" aria-label="12번 배너"></button>
+          <button type="button" class="dot" aria-label="13번 배너"></button>
+          <button type="button" class="dot" aria-label="14번 배너"></button>
+          <button type="button" class="dot" aria-label="15번 배너"></button>
+          <button type="button" class="dot" aria-label="16번 배너"></button>
+          <button type="button" class="dot" aria-label="17번 배너"></button>
+          <button type="button" class="dot" aria-label="18번 배너"></button>
+          </div>
+          <button type="button" class="btn-pause" aria-label="자동 넘김 멈춤">
+            <img src="./images/btn_swiper_pause.png" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="top-cards">
+        <div class="card franchise">
+          <strong>버거킹 가맹점<br>창업 안내</strong>
+          <a href="#" class="btn-dark">가맹 안내 바로가기</a>
+        </div>
+        <div class="card store">
+          <strong>내 주변 버거킹 매장 찾기</strong>
+          <!-- 매장 그림 (이미지 위쪽 매장 부분만 보이게 잘라서 사용) -->
+          <div class="store-ico"><img src="./images/bg_home_search.png" alt=""></div>
+          <!-- 검색창은 CSS로 직접 만든 진짜 입력칸 -->
+          <form class="store-search" onsubmit="return false;">
+            <label class="sr-only" for="storeInput">매장 검색</label>
+            <input type="text" id="storeInput" placeholder="지역, 매장명을 입력해 주세요.">
+            <button type="submit" aria-label="검색">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 광고영상 -->
+    <section class="home-cont inner-wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">광고영상</h2>
+        <a href="#" class="more">더보기</a>
+      </div>
+      <ul class="video-list">
+        <li>
+          <a href="#" class="video">
+            <span class="thumb">
+              <img src="./images/f77df9e3-6872-4c33-9c4c-aa14467c325d.jpg" alt="" loading="lazy">
+              <img src="./images/btn_play.png" alt="재생" class="play">
+            </span>
+            <strong>스모크 비프립 와퍼</strong>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="video">
+            <span class="thumb">
+              <img src="./images/fe2a461c-205f-4ce5-9f98-9d3961937924.jpg" alt="" loading="lazy">
+              <img src="./images/btn_play.png" alt="재생" class="play">
+            </span>
+            <strong>콰트로페퍼큐브스테이크와퍼</strong>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="video">
+            <span class="thumb">
+              <img src="./images/c446fd95-c6c0-4b92-a82f-c6aa8df5a161.jpg" alt="" loading="lazy">
+              <img src="./images/btn_play.png" alt="재생" class="play">
+            </span>
+            <strong>할라피뇨 파퍼 - 1편</strong>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. 메뉴와 매장소개, Why 버거킹 -->
+    <section class="home-cont inner-wrap">
+      <h2 class="sec-title">메뉴와 매장소개, Why 버거킹</h2>
+      <ul class="info-list">
+        <li class="info-card">
+          <div class="info-txt">
+            <span class="tag">메뉴소개</span>
+            <p>버거킹만이 드릴 수 있는 특별한 맛을 소개합니다</p>
+            <a href="#" class="go">메뉴 둘러보기 <img src="./images/ico_move.png" alt=""></a>
+          </div>
+          <div class="info-img"><img src="./images/fb8997c7-170d-484c-a48b-fc5e1abe97ba.png" alt="" loading="lazy"></div>
+        </li>
+        <li class="info-card">
+          <div class="info-txt">
+            <span class="tag">매장찾기</span>
+            <p>가장 맛있는 버거를 제공하는 프리미엄 QSR 브랜드 매장</p>
+            <a href="#" class="go">가까운 매장 찾아보기 <img src="./images/ico_move.png" alt=""></a>
+          </div>
+          <div class="info-img"><img src="./images/ec0239ed-d960-4609-b232-1de08b62a08d.png" alt="" loading="lazy"></div>
+        </li>
+        <!-- 세 번째 카드: 글과 사진이 같이 넘어가는 작은 슬라이드 -->
+        <li class="info-card whopper">
+          <div class="info-txt center">
+            <div class="w-dots">
+              <button type="button" class="w-dot on" aria-label="1번"></button>
+              <button type="button" class="w-dot" aria-label="2번"></button>
+              <button type="button" class="w-dot" aria-label="3번"></button>
+              <button type="button" class="w-dot" aria-label="4번"></button>
+              <button type="button" class="w-dot" aria-label="5번"></button>
+              <button type="button" class="w-dot" aria-label="6번"></button>
+              <button type="button" class="w-dot" aria-label="7번"></button>
+            </div>
+            <div class="w-txts">
+              <p class="w-txt on">버거킹의 자랑, 와퍼!<br>Real WHOPPER</p>
+              <p class="w-txt">불맛에 진심인 브랜드<br>FLAMED GRILLED</p>
+              <p class="w-txt">신선한 원재료 사용<br>패티와 야채, 소스</p>
+              <p class="w-txt">QUALITY<br>엄격한 품질 관리 시스템</p>
+              <p class="w-txt">SERVICE<br>신속, 정확, 친절한 서비스</p>
+              <p class="w-txt">CLEANILINESS<br>철저한 위생 관리</p>
+              <p class="w-txt">맛에 대한 신뢰<br>Trust in Taste</p>
+            </div>
+            <a href="#" class="go">Why 버거킹 <img src="./images/ico_move.png" alt=""></a>
+          </div>
+          <div class="info-img">
+            <!-- 사진을 옆으로 한 줄로 늘어놓고 통째로 밀어서 넘김 (배너와 같은 방식) -->
+            <div class="w-track">
+              <img src="./images/b5686c3e-b314-4316-af98-db1fc4e422ac.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/d50ad633-5b63-4adc-bef7-813f1985aa57.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/b1a0b4f8-7c9b-48bd-992c-73a795791a67.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/ffe6021e-201d-49d0-9a7d-61af82f64138.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/cd1017b7-1d64-4ee6-b2be-9eb5b4c02889.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/d9dfa872-9e37-4c76-955c-6c7bd639372b.png" alt="" class="w-img" loading="lazy">
+              <img src="./images/c2a57504-636d-49b9-a7c4-5bb1dda82ac8.png" alt="" class="w-img" loading="lazy">
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. 집에서 만나는 버거킹 -->
+    <section class="home-cont inner-wrap">
+      <div class="delivery-band">
+        <div class="d-txt">
+          <h2>집에서 만나는 버거킹</h2>
+          <p>딜리버리 전화주문 안내 09:00 - 19:00 / 연중무휴<br>(매장별로 상이할 수 있습니다.)</p>
+        </div>
+        <a href="tel:1599-0505" class="d-tel">
+          <img src="./images/ico_delivery_home_banner.png" alt="">
+          1599 - 0505
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. 고객과 함께 성장하는 버거킹 -->
+    <section class="home-cont inner-wrap">
+      <h2 class="sec-title">고객과 함께 성장하는 버거킹</h2>
+      <div class="grow-grid">
+        <div class="grow-col">
+          <a href="#" class="info-card text-only">
+            <div class="info-txt">
+              <span class="tag">브랜드</span>
+              <p>Since 1954, 전 세계 고객에게 사랑받는 글로벌 브랜드 버거킹!</p>
+            </div>
+          </a>
+          <a href="#" class="info-card text-only">
+            <div class="info-txt">
+              <span class="tag">ESG 경영</span>
+              <p>지속 가능한 사회를 위한 버거킹의 노력</p>
+            </div>
+          </a>
+        </div>
+        <a href="#" class="info-card">
+          <div class="info-txt">
+            <span class="tag">SMART QSR</span>
+            <p>온, 오프라인에서 최상의 고객 경험을 제공하는 똑똑한 QSR</p>
+          </div>
+          <div class="info-img"><img src="./images/a16a3f0c-612a-4e80-a687-1b9a37a03df8.png" alt="" loading="lazy"></div>
+        </a>
+        <a href="#" class="info-card">
+          <div class="info-txt">
+            <span class="tag">수상실적</span>
+            <p>1984년 한국 진출 이후 열심히 성장해온 버거킹 코리아!</p>
+          </div>
+          <div class="info-img"><img src="./images/a754388d-be92-42c9-b8f5-429e1a222021.png" alt="" loading="lazy"></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. 앱 다운로드 -->
+    <section class="home-cont inner-wrap">
+      <div class="app-down">
+        <div class="phone">
+          <img src="./images/bg_appdown_phone.png" alt="" class="frame">
+          <div class="screen">
+            <img src="./images/img_home_phone_cont02.png" alt="앱 쿠폰 화면" class="on">
+            <img src="./images/img_home_phone_cont01.png" alt="앱 홈 화면">
+            <img src="./images/img_home_phone_cont03.png" alt="앱 주문 화면">
+          </div>
+        </div>
+        <div class="app-txt">
+          <h2><em>오직 버거킹 앱에서</em>만 가능한 <em>혜택</em><br>지금 앱 다운로드 받으시고 혜택을 누리세요!</h2>
+          <ul class="app-tags">
+            <li>픽업오더</li>
+            <li>딜리버리 오더</li>
+            <li>멤버십 적립</li>
+            <li>할인쿠폰</li>
+          </ul>
+          <div class="app-btns">
+            <img src="./images/app_download_qr.png" alt="앱 다운로드 QR 코드" class="qr">
+            <div class="store-btns">
+              <a href="#"><img src="./images/btn_down_aos.png" alt="Google Play에서 다운로드"></a>
+              <a href="#"><img src="./images/btn_down_ios.png" alt="App Store에서 다운로드"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="foot_layout">
+    <div class="inner-wrap">
+      <div class="foot-top">
+        <ul class="foot-links">
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#" class="strong">개인정보처리방침</a></li>
+          <li><a href="#">위치정보 이용약관</a></li>
+          <li><a href="#">법적고지</a></li>
+          <li><a href="#">영상정보처리기기 운영관리방침</a></li>
+        </ul>
+        <a href="#" class="btn-recruit">채용사이트 <img src="./images/ico_bt_link.png" alt=""></a>
+      </div>
+      <div class="foot-bottom">
+        <img src="./images/bg_logo_b.png" alt="버거킹" class="foot-logo">
+        <address>
+          서울 특별시 종로구 삼봉로 71 G타워 4F,5F<br>
+          사업자등록번호 : 101-86-76277 <a href="#" class="biz-check">사업자정보확인</a><br>
+          통신판매업 신고 : 2016-서울종로-1050<br>
+          ㈜ 비케이알 대표이사 : 이동형<br>
+          &copy;BKR Co., Ltd. All rights reserved.
+        </address>
+        <ul class="sns">
+          <li><a href="#" class="insta"><img src="./images/ico_sns_instagram.png" alt="인스타그램"></a></li>
+          <li><a href="#" class="fb"><img src="./images/ico_sns_facebook.png" alt="페이스북"></a></li>
+          <li><a href="#" class="x"><img src="./images/ico_sns_x.png" alt="X"></a></li>
+          <li><a href="#" class="yt"><img src="./images/ico_sns_youtube.png" alt="유튜브"></a></li>
+          <li class="bar"></li>
+          <li><a href="#" class="tim"><img src="./images/ico_timhortons.png" alt="팀홀튼"></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 -->
+  <button type="button" class="btn-top" aria-label="맨 위로">
+    <img src="./images/btn_top.png" alt="">
+  </button>
+
+  </div>
+
+</body>
+
+</html>

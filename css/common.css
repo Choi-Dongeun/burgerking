@@ -1,0 +1,383 @@
+/* 모든 페이지에서 같이 쓰는 스타일: 리셋, 기본 태그, 헤더, 푸터 */
+
+:root {
+  /* 자주 쓰는 색은 변수로 → 바꿀 때 여기 한 곳만 고치면 됨 */
+  --brown: #502314;
+  --red: #d62300;
+  --beige: #f5ebdc;
+  --cream: #fffaf3;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================================
+   기본 태그 + 공통 레이아웃
+   ========================================================= */
+body {
+  background-color: var(--beige);
+  color: var(--brown);
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-weight: 700;
+}
+
+img { max-width: 100%; display: block; }
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+address { font-style: normal; }
+
+/* 화면엔 안 보이지만 화면 낭독기는 읽는 글자 */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.inner-wrap {
+  max-width: 1900px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 76px);
+}
+
+.sec-title {
+  font-family: 'Black Han Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 48px);
+  margin-bottom: clamp(20px, 2vw, 36px);
+}
+
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sec-head .more {
+  font-size: clamp(18px, 1.3vw, 26px);
+  margin-bottom: clamp(20px, 2vw, 36px);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+#head_layout {
+  position: sticky;   /* 스크롤해도 화면 맨 위에 붙어 있음 */
+  top: 0;
+  z-index: 200;       /* 아래 섹션들보다 위에 보이도록 */
+  background-color: var(--beige);
+}
+
+#head_layout .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 98px;
+  padding: 0 clamp(16px, 3.5vw, 70px);
+}
+
+/* --- 메인 메뉴 --- */
+#head_layout .main-menu {
+  display: flex;
+  gap: clamp(20px, 4.5vw, 90px);
+}
+
+#head_layout .main-menu > li {
+  position: relative;  /* 서브메뉴 위치의 기준점 */
+}
+
+#head_layout .main-menu > li > a {
+  display: flex;
+  align-items: center;
+  height: 98px;        /* 헤더 높이만큼 → 마우스가 서브메뉴로 내려가도 끊기지 않음 */
+  font-family: 'Lilita One', 'Black Han Sans', sans-serif;
+  font-size: clamp(16px, 1.3vw, 24px);
+  color: var(--brown);
+  transition: color 0.2s;
+}
+
+#head_layout .main-menu > li:hover > a {
+  color: var(--red);
+}
+
+/* --- 서브메뉴 (드롭다운) --- */
+/* 진한 갈색 알약 모양 박스 안에 항목을 가로로 나란히 */
+#head_layout .sub-menu-list {
+  position: absolute;
+  top: calc(100% - 14px); /* 메뉴 글자 아래로 살짝 겹치게 */
+  left: 50%;
+  transform: translate(-50%, -8px);
+
+  display: flex;          /* 가로 배치 */
+  gap: 32px;
+  padding: 18px 40px;
+  background-color: var(--brown);
+  border-radius: 999px;   /* 양 끝이 둥근 알약 모양 */
+
+  opacity: 0;             /* 평소엔 숨김 */
+  visibility: hidden;
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+#head_layout .main-menu > li:hover .sub-menu-list {
+  opacity: 1;             /* 마우스 올리면 표시 */
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+#head_layout .sub-menu-list a {
+  display: block;
+  white-space: nowrap;    /* 항목 글자가 두 줄로 안 꺾이게 */
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 18px;
+  color: rgba(245, 235, 220, 0.5); /* 흐린 베이지 */
+  transition: color 0.2s;
+}
+
+#head_layout .sub-menu-list a:hover {
+  color: var(--beige);         /* 올린 항목만 또렷하게 */
+}
+
+/* --- 오른쪽 버튼들 --- */
+#head_layout .sub-menu {
+  position: relative;  /* 앱 다운로드 팝업 위치의 기준점 */
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+#head_layout .sub-menu .pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background-color: var(--brown);
+  color: #ffffff;
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 16px;
+}
+
+/* --- QR 버튼 --- */
+#head_layout .qr-btn {
+  display: block;
+}
+
+#head_layout .qr-btn img {
+  width: 44px;
+  height: 44px;
+}
+
+/* --- 앱 다운로드 팝업 (QR 버튼 아래 말풍선처럼) --- */
+.app-pop {
+  position: absolute;
+  top: calc(100% + 14px);      /* 버튼 줄 바로 아래 */
+  right: -46px;                /* 채용사이트 버튼보다 살짝 오른쪽까지 */
+  z-index: 10;
+  width: 424px;
+  padding: 26px 20px 20px;
+  border-radius: 24px;
+  border: 1px solid #eadfd2;
+  background-color: var(--cream);
+  box-shadow: 0 10px 30px rgba(80, 35, 20, 0.15);
+  text-align: center;
+}
+
+.app-pop[hidden] { display: none; }        /* hidden 속성이 있으면 숨김 */
+
+.app-pop .pop-title {
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--brown);
+}
+
+.app-pop .pop-title em {
+  font-style: normal;
+  color: var(--red);
+}
+
+.pop-qr {
+  width: 176px;
+  margin: 24px auto 26px;
+}
+
+.pop-stores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pop-stores img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.pop-close {
+  width: 100%;
+  height: 56px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background-color: var(--brown);
+  color: #fff;
+  font-size: 18px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+#foot_layout {
+  margin-top: 90px;
+  padding: 40px 0 50px;
+  background-color: var(--cream);
+  font-size: 13px;
+  color: #9a8278;
+}
+
+#foot_layout .inner-wrap { max-width: 1550px; }
+
+.foot-top {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-left: 286px;         /* 로고 폭(250) + 간격(36)만큼 띄워서 아래 주소와 줄 맞춤 */
+}
+
+.foot-links {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.foot-links a:hover,
+.foot-links .strong { color: var(--brown); text-decoration: underline; }
+
+.btn-recruit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 16px;
+  border-radius: 999px;
+  background-color: var(--brown);
+  color: #fff;
+  font-family: 'Black Han Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.foot-bottom {
+  display: flex;
+  align-items: flex-start;     /* 로고를 주소 첫 줄 높이에 맞춤 */
+  gap: 36px;
+  margin-top: 26px;
+}
+
+.foot-logo {
+  width: 250px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.foot-bottom address { line-height: 1.6; }
+
+.foot-bottom .biz-check {
+  margin-left: 14px;
+  color: var(--brown);
+  text-decoration: underline;
+}
+
+.sns {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  align-self: center;          /* SNS 아이콘은 주소 묶음의 세로 가운데 */
+}
+
+.sns a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.sns img { width: 20px; }
+
+/* 아이콘이 흰색이라 원 배경에 브랜드 색 */
+.sns .insta { background: linear-gradient(45deg, #feda75, #d62976 50%, #4f5bd5); }
+.sns .fb    { background-color: #1877f2; }
+.sns .x     { background-color: #000; }
+.sns .yt    { background-color: #ff0000; }
+.sns .tim   { background-color: #f3e3e0; }
+.sns .tim img { width: 22px; }
+
+.sns .bar {
+  width: 1px;
+  height: 18px;
+  background-color: #d9cdc5;
+}
+
+/* =========================================================
+   맨 위로 버튼
+   ========================================================= */
+.btn-top {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgba(80, 35, 20, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.btn-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   반응형 (공통 부분)
+   ========================================================= */
+@media (max-width: 1100px) {
+  #head_layout .main-menu { display: none; }
+
+  .foot-top { padding-left: 0; flex-wrap: wrap; }
+  .foot-links { flex-wrap: wrap; justify-content: flex-start; }
+  .foot-bottom { flex-wrap: wrap; }
+}
+
+@media (max-width: 700px) {
+  #head_layout .inner .sub-menu .pill-btn { display: none; }
+  .app-pop { right: 0; width: min(424px, calc(100vw - 32px)); }
+}
